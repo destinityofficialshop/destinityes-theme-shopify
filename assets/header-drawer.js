@@ -84,7 +84,14 @@ class HeaderDrawer extends Component {
 
       // Wait for the drawer animation to complete before trapping focus
       const drawer = details.querySelector('.menu-drawer, .menu-drawer__submenu');
-      onAnimationEnd(drawer || details, () => trapFocus(details), { subtree: false });
+      onAnimationEnd(drawer || details, () => {
+        if (!details.classList.contains('menu-open')) return;
+
+        trapFocus(details);
+        if (details === this.refs.details) {
+          this.refs.menuDrawer.querySelector('button')?.focus();
+        }
+      }, { subtree: false });
     });
   }
 
@@ -132,6 +139,7 @@ class HeaderDrawer extends Component {
         } else {
           trapFocus(this.refs.details);
         }
+        summary.focus({ preventScroll: true });
       },
       { subtree: false }
     );
