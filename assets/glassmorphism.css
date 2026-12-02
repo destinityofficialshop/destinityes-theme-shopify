@@ -880,7 +880,6 @@ select:focus {
    ========================================================================== */
 
 dialog.theme-drawer__dialog:not(.cart-drawer__dialog),
-.search-modal__content,
 .quick-add-modal__content,
 .facets__panel-content {
   background: var(--glass-bg-drawer) !important;
@@ -891,7 +890,7 @@ dialog.theme-drawer__dialog:not(.cart-drawer__dialog),
     -4px 0 16px rgba(236, 72, 153, 0.1) !important;
 }
 
-dialog:not(.cart-drawer__dialog)::backdrop {
+dialog:not(.cart-drawer__dialog, .search-modal__content)::backdrop {
   background: rgba(42, 24, 54, 0.25) !important;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);

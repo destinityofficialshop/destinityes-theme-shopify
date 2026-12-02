@@ -147,45 +147,42 @@
     --search-border-width: var(--style-border-width);
   }
 
-  .search-modal__content {
-    /* Approx set the top so when the content is at max height, the modal is centered */
-    --modal-top-margin: calc(50dvh - var(--modal-max-height) / 2 - 2rem);
-    --modal-width: 66dvw;
+  .dialog-modal.search-modal__content {
+    position: fixed;
+    --search-inset-top: max(12px, var(--safe-area-inset-top, 0px));
+    --search-inset-right: max(12px, var(--safe-area-inset-right, 0px));
+    --search-inset-bottom: max(12px, var(--safe-area-inset-bottom, 0px));
+    --search-inset-left: max(12px, var(--safe-area-inset-left, 0px));
 
+    inset: var(--search-inset-top) var(--search-inset-right) var(--search-inset-bottom) var(--search-inset-left);
+    width: min(42rem, calc(100% - var(--search-inset-left) - var(--search-inset-right)));
+    max-width: none;
+    height: fit-content;
+    max-height: min(78dvh, calc(100dvh - var(--search-inset-top) - var(--search-inset-bottom)));
+    margin: auto;
     padding: 0;
-    border: var(--style-border-popover);
-
-    @media screen and (min-width: 750px) {
-      width: var(--modal-width);
-      margin-block-start: var(--modal-top-margin);
-      overflow: hidden;
-    }
+    overflow: hidden;
+    border: var(--floating-surface-border);
+    border-radius: var(--floating-surface-radius);
+    background: var(--floating-surface-light);
+    backdrop-filter: var(--floating-surface-blur);
+    -webkit-backdrop-filter: var(--floating-surface-blur);
+    box-shadow: var(--floating-surface-shadow);
   }
 
-  /* Hide the default dialog backdrop on small screens */
-  @media screen and (max-width: 749px) {
-    .search-modal__content::backdrop {
-      display: none;
-    }
+  .dialog-modal.search-modal__content::backdrop {
+    background: var(--floating-overlay);
+    backdrop-filter: none;
+    animation: none;
   }
 
   .dialog-modal[open].search-modal__content {
-    transform-origin: bottom center;
+    display: flex;
     animation: search-element-slide-in-bottom 300ms var(--ease-out-quad) forwards;
-    border-radius: var(--search-border-radius);
-    box-shadow: var(--shadow-popover);
-
-    @media screen and (max-width: 749px) {
-      border-radius: 0;
-    }
   }
 
   .dialog-modal.search-modal__content.dialog-closing {
     animation: search-element-slide-out-bottom 200ms var(--ease-out-quad) forwards;
-  }
-
-  .search-modal__content[open] {
-    display: flex;
   }
 
   .search-modal__content :is(.predictive-search-dropdown, .predictive-search-form__content-wrapper) {
@@ -299,12 +296,6 @@
     @media screen and (min-width: 750px) {
       max-height: var(--modal-max-height);
     }
-  }
-
-  /* Add new rule to apply bottom padding only when search button exists */
-  .predictive-search-form__content-wrapper:has([data-search-results]):not(:has(.predictive-search-results__no-results))
-    > .predictive-search-form__content {
-    padding-block-end: var(--padding-6xl);
   }
 
   .predictive-search-form__header-inner {
@@ -515,5 +506,78 @@
   .predictive-search__close-modal-button:hover {
     --button-color: var(--color-foreground);
     --button-background-color: transparent;
+  }
+  .search-modal__content :is(.predictive-search, .predictive-search-form) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+    min-height: 0;
+    background: transparent;
+  }
+
+  .search-modal__content .predictive-search-form__header {
+    flex-shrink: 0;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / 12%);
+    background: transparent;
+  }
+
+  .search-modal__content .predictive-search-form__header-inner {
+    position: relative;
+    min-width: 0;
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  .search-modal__content .predictive-search__icon {
+    inset-inline-start: var(--margin-md);
+    pointer-events: none;
+  }
+
+  .search-modal__content .predictive-search__close-modal-button {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border: var(--floating-surface-border);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 70%);
+    color: var(--aura-ink);
+  }
+
+  .search-modal__content .predictive-search-form__header button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  .search-modal__content .predictive-search-form__content-wrapper {
+    top: auto;
+    min-height: 0;
+    border-radius: 0;
+  }
+
+  .search-modal__content .predictive-search-form__content {
+    min-height: 0;
+    max-height: none;
+    padding-block-end: var(--padding-sm);
+    background: transparent;
+    overscroll-behavior: contain;
+  }
+
+  .search-modal__content .predictive-search-form__footer {
+    position: static;
+    flex-shrink: 0;
+    padding: 0.625rem 0.75rem;
+    border-block-start: 1px solid rgb(var(--color-foreground-rgb) / 12%);
+    background: transparent;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dialog-modal[open].search-modal__content,
+    .dialog-modal.search-modal__content.dialog-closing {
+      animation: none;
+    }
   }
 {% endstylesheet %}
