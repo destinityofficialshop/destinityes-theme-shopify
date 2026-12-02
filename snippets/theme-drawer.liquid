@@ -35,7 +35,7 @@
     var dialogs = [];
     for (var i = 0; i < drawerIds.length; i++) {
       var drawer = document.getElementById(drawerIds[i]);
-      if (!drawer) continue;
+      if (!drawer || drawer.matches('[always-modal], [no-persist]')) continue;
 
       drawer.setAttribute('open', '');
 
@@ -85,25 +85,15 @@
   const pageWrapper = document.querySelector('.page-wrapper');
   const squeezeQuery = window.matchMedia('(min-width: 990px)');
 
-  // ── Squeeze coordination ──
-  // Listens to all drawers. Only squeezes on wide viewports.
-  document.addEventListener('theme-drawer:open', () => {
-    if (squeezeQuery.matches) {
-      pageWrapper?.classList.add('page-wrapper--drawer-open');
-    }
-  });
+  // Only drawers in sidebar mode take up space alongside the page.
+  function syncPageSqueeze() {
+    const openSidebar = document.querySelector('theme-drawer[open]:not([always-modal])');
+    pageWrapper?.classList.toggle('page-wrapper--drawer-open', Boolean(openSidebar) && squeezeQuery.matches);
+  }
 
-  document.addEventListener('theme-drawer:close', () => {
-    const openDrawer = document.querySelector('theme-drawer[open]');
-    if (!openDrawer) {
-      pageWrapper?.classList.remove('page-wrapper--drawer-open');
-    }
-  });
-
-  squeezeQuery.addEventListener('change', () => {
-    const openDrawer = document.querySelector('theme-drawer[open]');
-    pageWrapper?.classList.toggle('page-wrapper--drawer-open', Boolean(openDrawer) && squeezeQuery.matches);
-  });
+  document.addEventListener('theme-drawer:open', syncPageSqueeze);
+  document.addEventListener('theme-drawer:close', syncPageSqueeze);
+  squeezeQuery.addEventListener('change', syncPageSqueeze);
 
   // ── State persistence ──
   // Store open drawer IDs sorted by their visual stack order so
