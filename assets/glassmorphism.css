@@ -43,6 +43,14 @@
     rgba(243, 232, 255, 0.86) 100%
   );
 
+  --floating-surface-dark: rgb(51 40 56 / 77%);
+  --floating-surface-light: rgb(255 247 253 / 84%);
+  --floating-surface-border: 1px solid rgb(255 255 255 / 62%);
+  --floating-surface-radius: 22px;
+  --floating-surface-shadow: inset 0 1px 0 rgb(255 255 255 / 40%), 0 12px 40px rgb(23 14 20 / 30%);
+  --floating-surface-blur: blur(26px);
+  --floating-overlay: rgb(25 18 23 / 32%);
+
   /* Bordes y Brillos de Cristal */
   --glass-border-light: rgba(255, 255, 255, 0.88);
   --glass-border-lilac: rgba(216, 180, 254, 0.48);
@@ -871,8 +879,7 @@ select:focus {
    10. DRAWERS (CARRITO, MENÚ LATERAL), MODALES Y POPOVERS DE CRISTAL
    ========================================================================== */
 
-dialog.theme-drawer__dialog,
-.menu-drawer,
+dialog.theme-drawer__dialog:not(.cart-drawer__dialog),
 .search-modal__content,
 .quick-add-modal__content,
 .facets__panel-content {
@@ -884,13 +891,12 @@ dialog.theme-drawer__dialog,
     -4px 0 16px rgba(236, 72, 153, 0.1) !important;
 }
 
-dialog::backdrop {
+dialog:not(.cart-drawer__dialog)::backdrop {
   background: rgba(42, 24, 54, 0.25) !important;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
 
-.cart-drawer__summary,
 .cart-summary {
   background: rgba(255, 255, 255, 0.65) !important;
   backdrop-filter: var(--glass-blur-md);
@@ -898,6 +904,98 @@ dialog::backdrop {
   border-top: 1px solid var(--glass-border-light);
   border-radius: 24px 24px 0 0;
   box-shadow: 0 -8px 24px rgba(192, 132, 252, 0.1);
+}
+
+/* Shopify inserts the native consent banner and its styles at runtime. */
+#shopify-pc__banner.shopify-pc__banner__dialog {
+  inset: auto 0 max(12px, env(safe-area-inset-bottom)) !important;
+  transform: none !important;
+  width: min(32rem, calc(100% - 24px)) !important;
+  min-width: 0 !important;
+  max-height: min(70dvh, 30rem);
+  margin-inline: auto;
+  padding: 0.875rem !important;
+  border: var(--floating-surface-border) !important;
+  border-radius: var(--floating-surface-radius) !important;
+  background: var(--floating-surface-dark) !important;
+  -webkit-backdrop-filter: var(--floating-surface-blur);
+  backdrop-filter: var(--floating-surface-blur);
+  box-shadow: var(--floating-surface-shadow) !important;
+  color: #fff;
+  font: 500 0.8125rem / 1.4 'Plus Jakarta Sans', sans-serif;
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog .shopify-pc__banner__wrapper {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.625rem;
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog .shopify-pc__banner__body {
+  width: auto;
+  margin: 0;
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog :is(h2, p, a) {
+  color: #fff;
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog h2 {
+  margin-block-end: 0.25rem;
+  font-size: 0.875rem;
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog .shopify-pc__banner__btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+  min-width: 0;
+  width: 100%;
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog button {
+  min-height: 44px;
+  margin: 0;
+  padding: 0.375rem 0.625rem;
+  font-weight: 700;
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog :is(#shopify-pc__banner__btn-accept, #shopify-pc__banner__btn-decline) {
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 999px;
+  background: #f9f5fa;
+  color: var(--aura-ink);
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog #shopify-pc__banner__btn-manage-prefs {
+  grid-column: 1 / -1;
+  order: 3;
+  color: #fff;
+}
+
+@media screen and (min-width: 500px) {
+  #shopify-pc__banner.shopify-pc__banner__dialog .shopify-pc__banner__btns {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, auto);
+  }
+
+  #shopify-pc__banner.shopify-pc__banner__dialog #shopify-pc__banner__btn-manage-prefs {
+    grid-column: auto;
+  }
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog :is(button, a):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+#shopify-pc__banner.shopify-pc__banner__dialog :is(#shopify-pc__banner__btn-accept, #shopify-pc__banner__btn-decline):focus-visible {
+  outline-color: var(--aura-ink);
+}
+
+.shopify-pc__prefs__dialog {
+  border: var(--floating-surface-border) !important;
+  border-radius: var(--floating-surface-radius);
+  box-shadow: var(--floating-surface-shadow) !important;
 }
 
 /* ==========================================================================

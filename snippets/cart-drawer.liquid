@@ -46,7 +46,7 @@
   >
     <dialog
       ref="panel"
-      class="theme-drawer__dialog color-custom-drawer"
+      class="theme-drawer__dialog cart-drawer__dialog color-custom-drawer"
       aria-labelledby="cart-drawer-heading"
       cart-summary-sticky="true"
     >
@@ -136,6 +136,53 @@
 {%- endif -%}
 
 {% stylesheet %}
+  .theme-drawer__dialog.cart-drawer__dialog {
+    --cart-drawer-top: max(12px, var(--safe-area-inset-top, 0px));
+    --cart-drawer-bottom: max(12px, var(--safe-area-inset-bottom, 0px));
+    --cart-drawer-right: max(12px, var(--safe-area-inset-right, 0px));
+    --cart-drawer-left: max(12px, var(--safe-area-inset-left, 0px));
+    --theme-drawer-width: 32rem;
+
+    top: var(--cart-drawer-top);
+    height: calc(100dvh - var(--cart-drawer-top) - var(--cart-drawer-bottom));
+    max-width: calc(100% - var(--cart-drawer-left) - var(--cart-drawer-right));
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: var(--floating-surface-border);
+    border-radius: var(--floating-surface-radius);
+    background: var(--floating-surface-light);
+    -webkit-backdrop-filter: var(--floating-surface-blur);
+    backdrop-filter: var(--floating-surface-blur);
+    box-shadow: var(--floating-surface-shadow);
+  }
+
+  .theme-drawer__dialog.cart-drawer__dialog[open] {
+    inset-inline-end: var(--cart-drawer-right);
+  }
+
+  [dir='rtl'] .theme-drawer__dialog.cart-drawer__dialog {
+    --cart-drawer-right: max(12px, var(--safe-area-inset-left, 0px));
+    --cart-drawer-left: max(12px, var(--safe-area-inset-right, 0px));
+
+    padding: 0;
+  }
+
+  .theme-drawer__dialog.cart-drawer__dialog::backdrop {
+    background: var(--floating-overlay);
+  }
+
+  .cart-drawer__dialog .cart-drawer__content {
+    background: transparent;
+  }
+
+  .cart-drawer__dialog .cart-drawer__summary {
+    background: var(--floating-surface-light);
+    border-block-start: var(--floating-surface-border);
+    border-radius: 18px 18px 0 0;
+    mask-image: none;
+  }
+
   cart-drawer-component {
     --cart-drawer-padding: var(--theme-drawer-padding);
     --font-paragraph--line-height: 1;
