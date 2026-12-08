@@ -1,0 +1,70 @@
+<footer class="destinity-footer">
+  <div class="destinity-wrap">
+    <div class="destinity-newsletter">
+      <div>
+        <p class="destinity-kicker">Newsletter VIP</p>
+        <h2>{{ section.settings.heading | escape }} {% if section.settings.highlight != blank %}<em>{{ section.settings.highlight | escape }}</em>{% endif %}</h2>
+      </div>
+      {% assign newsletter_id = 'DestinityNewsletter-' | append: section.id %}
+      {% form 'customer', id: newsletter_id %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="destinity-newsletter__fields">
+          <label class="visually-hidden" for="{{ newsletter_id }}-email">Tu email</label>
+          <input id="{{ newsletter_id }}-email" name="contact[email]" type="email" placeholder="Tu email" value="{{ form.email | escape }}" autocomplete="email" required>
+          <button type="submit" class="destinity-button destinity-button--coral">Suscribirme</button>
+        </div>
+        {% if form.posted_successfully? %}
+          <p role="status">Ya formas parte del Club Destinity.</p>
+        {% elsif form.errors %}
+          <div role="alert">{{ form.errors | default_errors }}</div>
+        {% else %}
+          <p>Sin spam. Puedes darte de baja cuando quieras.</p>
+        {% endif %}
+      {% endform %}
+    </div>
+    <div class="destinity-footer__grid">
+      <div>
+        <a class="destinity-wordmark" href="{{ routes.root_url }}">Destinity <em>ES</em></a>
+        <p>Fundas con personalidad y joyería para acompañarte cada día.</p>
+      </div>
+      <div>
+        <h3>Tienda</h3>
+        <ul role="list">
+          <li><a href="#destinity-catalog">Novedades</a></li>
+          <li><a href="#destinity-collections">Fundas iPhone</a></li>
+          <li><a href="{{ collections.joyas.url | default: routes.all_products_collection_url }}">Joyería</a></li>
+          <li><a href="#destinity-packs">Packs Ahorro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atención al cliente</h3>
+        <ul role="list">
+          {% if shop.shipping_policy != blank %}<li><a href="{{ shop.shipping_policy.url }}">Envíos</a></li>{% endif %}
+          {% if shop.refund_policy != blank %}<li><a href="{{ shop.refund_policy.url }}">Devoluciones</a></li>{% endif %}
+          {% if shop.privacy_policy != blank %}<li><a href="{{ shop.privacy_policy.url }}">Política de privacidad</a></li>{% endif %}
+          <li><a href="{{ pages.contact.url | default: '/pages/contact' }}">Contacto</a></li>
+        </ul>
+      </div>
+      {% if shop.enabled_payment_types.size > 0 %}
+        <div>
+          <h3>Métodos de pago seguros</h3>
+          <ul class="destinity-payments" role="list">
+            {% for payment in shop.enabled_payment_types %}
+              <li>{{ payment | payment_type_svg_tag }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+    <p class="destinity-footer__copyright">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }} · {{ shop.domain | escape }}</p>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Destinity · Pie de página",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título de la newsletter", "default": "Únete al Club Destinity" },
+    { "type": "text", "id": "highlight", "label": "Oferta de bienvenida activa" }
+  ]
+}
+{% endschema %}

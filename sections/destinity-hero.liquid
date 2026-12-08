@@ -1,0 +1,53 @@
+<section class="destinity-hero">
+  <div class="destinity-wrap destinity-hero__grid">
+    <div>
+      <p class="destinity-pill">{{ section.settings.eyebrow | escape }}</p>
+      <h1><span>{{ section.settings.heading | escape }}</span><em>{{ section.settings.accent | escape }}</em></h1>
+      <p class="destinity-hero__intro">{{ section.settings.description | escape }}</p>
+      <div class="destinity-actions">
+        <a class="destinity-button destinity-button--coral" href="{{ section.settings.catalog_link | default: '#destinity-catalog' }}">
+          Ver catálogo <span aria-hidden="true">→</span>
+        </a>
+        <a class="destinity-button destinity-button--outline" href="{{ section.settings.pack_link | default: '#destinity-packs' }}">Explorar packs</a>
+      </div>
+      {% if section.settings.rating != blank %}
+        <p class="destinity-rating"><span aria-hidden="true">★★★★★</span> {{ section.settings.rating | escape }}</p>
+      {% endif %}
+    </div>
+    <div class="destinity-hero__image">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '375, 550, 750, 1000, 1400', sizes: '(min-width: 750px) 48vw, 95vw', fetchpriority: 'high' }}
+      {% else %}
+        <img src="{{ 'destinity-hero.webp' | asset_url }}" width="847" height="805" fetchpriority="high" alt="Funda de leopardo con cerezas y collar de cuentas azules">
+      {% endif %}
+      {% if section.settings.delivery_badge != blank %}
+        <span class="destinity-hero__delivery">{{ section.settings.delivery_badge | escape }}</span>
+      {% endif %}
+      {% assign featured_product = section.settings.featured_product | default: all_products['funda-coquette-leopard-cherries-para-iphone-14-pro-max'] %}
+      {% if featured_product.available %}
+        <a class="destinity-hero__price" href="{{ featured_product.url }}">
+          <small>Fundas</small>Desde <em>{{ featured_product.price_min | money }}</em>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Destinity · Portada",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Etiqueta", "default": "Nueva colección 2026" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Dale tu toque al iPhone y" },
+    { "type": "text", "id": "accent", "label": "Título destacado", "default": "completa tu look" },
+    { "type": "textarea", "id": "description", "label": "Descripción", "default": "Fundas con personalidad, estampados tendencia y joyas pensadas para brillar cada día." },
+    { "type": "image_picker", "id": "image", "label": "Imagen principal" },
+    { "type": "url", "id": "catalog_link", "label": "Enlace al catálogo" },
+    { "type": "url", "id": "pack_link", "label": "Enlace a packs" },
+    { "type": "product", "id": "featured_product", "label": "Producto para mostrar el precio" },
+    { "type": "text", "id": "delivery_badge", "label": "Etiqueta de envío" },
+    { "type": "text", "id": "rating", "label": "Valoración real de la tienda" }
+  ],
+  "presets": [{ "name": "Destinity · Portada" }]
+}
+{% endschema %}

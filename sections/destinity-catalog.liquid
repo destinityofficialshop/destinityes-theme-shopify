@@ -1,0 +1,49 @@
+{% render 'add-to-cart-button-styles' %}
+{% render 'fly-to-cart-styles' %}
+
+{% assign products = section.settings.products %}
+<section class="destinity-catalog" data-destinity-catalog>
+  <div class="destinity-models" data-models hidden>
+    <div class="destinity-wrap destinity-models__inner">
+      <h2>Elige tu modelo de iPhone</h2>
+      <div class="destinity-models__buttons" data-model-buttons role="group" aria-label="Modelos de iPhone">
+        <button type="button" aria-pressed="true" data-model="">Todos</button>
+      </div>
+    </div>
+  </div>
+
+  <ul class="destinity-wrap destinity-benefits" role="list">
+    <li><span aria-hidden="true">✓</span> Fundas para proteger tu iPhone</li>
+    <li><a href="{{ shop.shipping_policy.url }}"><span aria-hidden="true">↗</span> Opciones de envío</a></li>
+    <li><a href="{{ shop.refund_policy.url }}"><span aria-hidden="true">↶</span> Devolución en 14 días</a></li>
+    <li><span aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span> Pago seguro</li>
+  </ul>
+
+  <div class="destinity-wrap destinity-band" id="destinity-catalog">
+    <div class="destinity-section-heading">
+      <div>
+        <p class="destinity-kicker">Favoritos de la semana</p>
+        <h2>Los más deseados</h2>
+      </div>
+      <p data-product-count aria-live="polite"></p>
+    </div>
+    <div class="destinity-products">
+      {% for product in products limit: 8 %}
+        {% render 'destinity-product', product: product, section_id: section.id %}
+      {% else %}
+        <p>Descubre los productos disponibles en nuestro catálogo.</p>
+      {% endfor %}
+    </div>
+    <a class="destinity-button destinity-button--outline destinity-catalog__all" href="{{ routes.all_products_collection_url }}">Ver todo el catálogo</a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Destinity · Favoritos",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "product_list", "id": "products", "limit": 8, "label": "Productos destacados" }
+  ],
+  "presets": [{ "name": "Destinity · Favoritos" }]
+}
+{% endschema %}

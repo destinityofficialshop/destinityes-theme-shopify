@@ -30,6 +30,14 @@
     assign item_row = settings[row_key] | default: 'top'
     assign item_column = settings[column_key] | default: 'left'
 
+    if template.name == 'index'
+      if item == 'logo'
+        assign item_column = 'left'
+      elsif item == 'menu'
+        assign item_column = 'center'
+      endif
+    endif
+
     case item
       when 'actions'
         assign item_column = 'right'

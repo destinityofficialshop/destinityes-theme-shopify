@@ -173,7 +173,7 @@ if (!customElements.get('add-to-cart-component')) {
  * @typedef {{items: Array<{quantity: number, variant_id: number}>}} Cart
  *
  * @typedef {object} ProductFormRefs
- * @property {HTMLInputElement} variantId - The form input for submitting the variant ID.
+ * @property {HTMLInputElement | HTMLSelectElement} variantId - The form input for submitting the variant ID.
  * @property {AddToCartComponent | undefined} addToCartButtonContainer - The add to cart button container element.
  * @property {HTMLElement | undefined} addToCartTextError - The add to cart text error.
  * @property {HTMLElement | undefined} acceleratedCheckoutButtonContainer - The accelerated checkout button container element.
@@ -247,7 +247,7 @@ class ProductFormComponent extends Component {
   }
 
   #getVariantIdInput() {
-    return /** @type {HTMLInputElement | null} */ (this.querySelector('input[name="id"]'))?.value;
+    return this.refs.variantId?.value;
   }
 
   async #refreshCart() {

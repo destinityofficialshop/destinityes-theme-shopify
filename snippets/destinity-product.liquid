@@ -1,0 +1,53 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant | default: product.variants.first
+  assign form_id = 'DestinityProduct-' | append: section_id | append: '-' | append: product.id
+  assign variant_id = form_id | append: '-variant'
+-%}
+<article class="destinity-product" data-destinity-product data-product-title="{{ product.title | escape }}">
+  <a class="destinity-product__image" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 780 | image_tag: widths: '200, 320, 480, 620, 780', sizes: '(min-width: 990px) 24vw, 48vw', loading: 'lazy', alt: '' }}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {% endif %}
+    {% unless product.available %}<span class="destinity-product__badge">Agotado</span>{% endunless %}
+  </a>
+  <div class="destinity-product__body">
+    <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    <p class="destinity-product__price">
+      <strong data-price>{{ variant.price | money }}</strong>
+      <s data-compare-price {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>{{ variant.compare_at_price | money }}</s>
+    </p>
+    {% if product.requires_selling_plan or product.selling_plan_groups.size > 0 or product.variants_count > 250 %}
+      <a class="destinity-button destinity-button--ink" href="{{ product.url }}">Ver opciones</a>
+    {% elsif product.available %}
+      <product-form-component data-section-id="{{ section_id }}" data-product-id="{{ product.id }}" on:submit="/handleSubmit">
+        <div class="visually-hidden" aria-live="polite" ref="liveRegion"></div>
+        {% form 'product', product, id: form_id %}
+          {% if product.has_only_default_variant %}
+            <input type="hidden" name="id" value="{{ variant.id }}" ref="variantId">
+          {% else %}
+            <label class="visually-hidden" for="{{ variant_id }}">Opciones para {{ product.title | escape }}</label>
+            <select id="{{ variant_id }}" name="id" ref="variantId" data-variant>
+              {% for option in product.variants %}
+                <option
+                  value="{{ option.id }}"
+                  data-price="{{ option.price | money | escape }}"
+                  data-min="{{ option.quantity_rule.min | default: 1 }}"
+                  {% if option.compare_at_price > option.price %}data-compare="{{ option.compare_at_price | money | escape }}"{% endif %}
+                  {% if option.id == variant.id %}selected{% endif %}
+                  {% unless option.available %}disabled{% endunless %}
+                >{{ option.title | escape }}{% unless option.available %} · Agotado{% endunless %}</option>
+              {% endfor %}
+            </select>
+          {% endif %}
+          <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min | default: 1 }}">
+          {% render 'add-to-cart-button', add_to_cart_text: 'Añadir al carrito', class: 'destinity-button destinity-button--ink add-to-cart-button', can_add_to_cart: true, show_icon: true, product: product %}
+          <span class="destinity-product__error hidden" ref="addToCartTextError" role="status"></span>
+        {% endform %}
+      </product-form-component>
+    {% else %}
+      <a class="destinity-button destinity-button--outline" href="{{ product.url }}">Ver producto</a>
+    {% endif %}
+  </div>
+</article>

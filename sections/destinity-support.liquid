@@ -1,0 +1,75 @@
+{% assign reviews = section.blocks | where: 'type', 'review' %}
+{% assign questions = section.blocks | where: 'type', 'question' %}
+{% if reviews.size > 0 %}
+  <section class="destinity-reviews">
+    <div class="destinity-wrap destinity-band">
+      <div class="destinity-section-heading">
+        <div>
+          <p class="destinity-kicker">Opiniones</p>
+          <h2>Reseñas de clientas</h2>
+        </div>
+        {% if section.settings.rating != blank %}
+          <p class="destinity-rating"><span aria-hidden="true">★★★★★</span> {{ section.settings.rating | escape }}</p>
+        {% endif %}
+      </div>
+      <div class="destinity-reviews__grid">
+        {% for block in reviews %}
+          <figure class="destinity-review" {{ block.shopify_attributes }}>
+            <p class="destinity-rating" aria-label="{{ block.settings.rating }} de 5 estrellas"><span aria-hidden="true">{% for star in (1..block.settings.rating) %}★{% endfor %}</span></p>
+            <blockquote>{{ block.settings.quote | escape }}</blockquote>
+            <figcaption>
+              <span class="destinity-review__initial" aria-hidden="true">{{ block.settings.author | slice: 0 | escape }}</span>
+              <div><strong>{{ block.settings.author | escape }}</strong><br>{{ block.settings.city | escape }}</div>
+              {% if block.settings.verified %}<small>✓ Compra verificada</small>{% endif %}
+            </figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% if questions.size > 0 %}
+  <section class="destinity-faq">
+    <div class="destinity-wrap destinity-band">
+      <p class="destinity-kicker">Ayuda</p>
+      <h2>Preguntas frecuentes</h2>
+      <div class="destinity-faq__items">
+        {% for block in questions %}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.question | escape }} {{ 'icon-caret.svg' | inline_asset_content }}</summary>
+            <div class="destinity-faq__answer">{{ block.settings.answer }}</div>
+          </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Destinity · Reseñas y FAQ",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [{ "type": "text", "id": "rating", "label": "Valoración real de la tienda" }],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Reseña",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Texto de la reseña" },
+        { "type": "text", "id": "author", "label": "Nombre" },
+        { "type": "text", "id": "city", "label": "Ciudad" },
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "default": 5, "label": "Estrellas" },
+        { "type": "checkbox", "id": "verified", "label": "Compra verificada", "default": false }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Pregunta frecuente",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Pregunta" },
+        { "type": "richtext", "id": "answer", "label": "Respuesta" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Destinity · Reseñas y FAQ" }]
+}
+{% endschema %}

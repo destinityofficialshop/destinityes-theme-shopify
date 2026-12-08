@@ -1,0 +1,486 @@
+.destinity-home {
+  --destinity-paper: #f8f5f2;
+  --destinity-white: #fff;
+  --destinity-ink: #19191b;
+  --destinity-muted: #5f5751;
+  --destinity-line: #ebe2d9;
+  --destinity-coral: #bf422b;
+  --destinity-accent: #d8452c;
+  --destinity-gold: #aa6b33;
+  --destinity-heading: var(--font-heading--family, Georgia, serif);
+  --destinity-gap: clamp(16px, 1.65vw, 32px);
+  --destinity-gutter: max(24px, 2.55vw);
+  color: var(--destinity-ink);
+}
+
+.destinity-catalog [hidden] { display: none !important; }
+
+.destinity-announcement {
+  padding: 6px var(--destinity-gutter);
+  background: var(--destinity-ink);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.destinity-announcement p { margin: 0; }
+.destinity-announcement a { color: inherit; }
+
+.destinity-home #header-component {
+  --color-background-top-row: #f8f5f2;
+  --color-foreground: #19191b;
+  --color-account-icon: #19191b;
+  --border-bottom-width: 1px;
+  --border-bottom-color: #ebe2d9;
+}
+
+.destinity-home #header-component .header__row--top {
+  min-height: 58px;
+  border-bottom: 1px solid var(--destinity-line);
+}
+
+.destinity-home #header-component .header__underlay-closed {
+  background: var(--destinity-paper);
+}
+
+.destinity-home-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.15vw, 40px);
+  color: var(--destinity-ink);
+  font-size: clamp(12px, 1vw, 17px);
+  white-space: nowrap;
+}
+
+.destinity-home-nav a,
+.destinity-wordmark {
+  color: inherit;
+  text-decoration: none;
+}
+
+.destinity-home-nav a:hover,
+.destinity-footer a:hover { text-decoration: underline; }
+
+.destinity-wordmark {
+  display: inline-block;
+  color: inherit;
+  font-size: clamp(15px, 1.3vw, 24px);
+  font-weight: 800;
+  letter-spacing: .19em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.destinity-wordmark em {
+  color: #f55c42;
+  font-style: normal;
+}
+
+.destinity-wrap {
+  width: min(100% - 2 * var(--destinity-gutter), 1824px);
+  margin-inline: auto;
+}
+
+.destinity-band { padding-block: clamp(52px, 5vw, 96px); }
+
+.destinity-home :is(.destinity-hero, .destinity-catalog, .destinity-editorial, .destinity-packs, .destinity-reviews, .destinity-faq, .destinity-footer) {
+  font-family: var(--font-body--family, sans-serif);
+  font-size: clamp(14px, 1.08vw, 21px);
+  line-height: 1.5;
+}
+
+.destinity-home :is(.destinity-hero, .destinity-band, .destinity-models, .destinity-footer) :is(h1, h2, h3) {
+  margin: 0;
+  color: inherit;
+  font-family: var(--destinity-heading);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+
+.destinity-home :is(.destinity-band, .destinity-footer) h2 {
+  font-size: clamp(33px, 3vw, 57px);
+}
+
+.destinity-home :is(.destinity-hero, .destinity-band) em {
+  color: var(--destinity-accent);
+}
+
+.destinity-home :is(.destinity-hero, .destinity-catalog, .destinity-editorial, .destinity-packs, .destinity-reviews, .destinity-faq, .destinity-footer) a {
+  text-underline-offset: .2em;
+}
+
+.destinity-home .destinity-button {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  padding: .8em 1.75em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--destinity-button-bg, transparent);
+  color: var(--destinity-button-color, var(--destinity-ink));
+  font: inherit;
+  font-size: clamp(13px, 1.05vw, 20px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.destinity-home .destinity-button:hover { filter: brightness(.92); }
+.destinity-home .destinity-button:disabled { opacity: .55; cursor: default; }
+.destinity-home .destinity-button--coral { --destinity-button-bg: var(--destinity-coral); --destinity-button-color: #fff; }
+.destinity-home .destinity-button--outline { border-color: #615a54; }
+.destinity-home .destinity-button--ink { --destinity-button-bg: var(--destinity-ink); --destinity-button-color: #fff; }
+
+.destinity-home :is(.destinity-hero, .destinity-catalog, .destinity-packs, .destinity-faq) { background: var(--destinity-paper); }
+.destinity-home :is(.destinity-editorial, .destinity-reviews, .destinity-models) { background: var(--destinity-white); }
+.destinity-home :is(#destinity-catalog, #destinity-collections, #destinity-packs) { scroll-margin-block-start: var(--header-group-height, 120px); }
+
+.destinity-hero {
+  overflow: clip;
+  border-bottom: 1px solid var(--destinity-line);
+  background-image: radial-gradient(ellipse at 82% 55%, #efe0d3, transparent 52%);
+}
+
+.destinity-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+  padding-block: clamp(64px, 6.25vw, 120px);
+}
+
+.destinity-pill,
+.destinity-kicker {
+  margin: 0 0 .95em;
+  font-size: clamp(10px, .85vw, 16px);
+  font-weight: 750;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.destinity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  padding: .45em 1em;
+  border: 1px solid var(--destinity-line);
+  border-radius: 999px;
+  background: var(--destinity-white);
+}
+
+.destinity-hero .destinity-pill { margin-bottom: clamp(22px, 2.2vw, 42px); }
+
+.destinity-hero .destinity-pill::before {
+  width: .55em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--destinity-accent);
+  content: '';
+}
+
+.destinity-home .destinity-hero h1 {
+  font-size: clamp(44px, 4.85vw, 94px);
+  line-height: 1.04;
+}
+
+.destinity-hero h1 span { display: block; max-width: 12ch; }
+.destinity-hero h1 em { white-space: nowrap; }
+
+.destinity-hero__intro {
+  max-width: 44ch;
+  margin: .95em 0 1.8em;
+  color: var(--destinity-muted);
+  font-size: clamp(16px, 1.42vw, 28px);
+  line-height: 1.6;
+}
+
+.destinity-actions { display: flex; flex-wrap: wrap; gap: .8em; }
+.destinity-actions .destinity-button { min-height: clamp(46px, 4vw, 78px); }
+
+.destinity-rating {
+  margin: 1.8em 0 0;
+  color: var(--destinity-muted);
+  font-size: .85em;
+}
+
+.destinity-rating span { margin-right: .4em; color: var(--destinity-gold); letter-spacing: .08em; }
+
+.destinity-hero__image,
+.destinity-pack__image { position: relative; }
+
+.destinity-hero__image > img,
+.destinity-pack__image > img,
+.destinity-collection > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.destinity-hero__image > img {
+  aspect-ratio: 4 / 5;
+  border-radius: clamp(22px, 2.5vw, 48px);
+  box-shadow: 0 20px 46px #38281926;
+}
+
+.destinity-hero__price,
+.destinity-pack__badge {
+  position: absolute;
+  bottom: 5.5%;
+  left: -5.5%;
+  padding: .5em .8em;
+  border: 1px solid var(--destinity-line);
+  border-radius: .9em;
+  background: var(--destinity-white);
+  color: var(--destinity-ink);
+  font-family: var(--destinity-heading);
+  font-size: clamp(20px, 2.1vw, 40px);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.destinity-hero__price small {
+  display: block;
+  margin-bottom: .3em;
+  font-family: var(--font-body--family, sans-serif);
+  font-size: .43em;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.destinity-hero__delivery,
+.destinity-product__badge {
+  position: absolute;
+  top: 4%;
+  right: 3%;
+  padding: .45em .9em;
+  border-radius: 999px;
+  background: var(--destinity-ink);
+  color: #fff;
+  font-size: .75em;
+  font-weight: 700;
+}
+
+.destinity-models { border-bottom: 1px solid var(--destinity-line); }
+.destinity-models__inner { display: flex; align-items: center; gap: var(--destinity-gap); padding-block: clamp(20px, 2.4vw, 45px); }
+.destinity-home .destinity-models h2 { flex: 0 0 auto; font-size: clamp(20px, 2vw, 38px); }
+.destinity-models__buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.destinity-models__buttons button {
+  min-height: 36px;
+  padding: .48em 1.05em;
+  border: 1px solid var(--destinity-line);
+  border-radius: 999px;
+  background: var(--destinity-paper);
+  color: var(--destinity-ink);
+  font: inherit;
+  font-size: .88em;
+  cursor: pointer;
+}
+
+.destinity-models__buttons [aria-pressed='true'] { background: var(--destinity-ink); color: #fff; border-color: var(--destinity-ink); }
+
+.destinity-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--destinity-gap);
+  padding: clamp(24px, 3.2vw, 60px) 0 0;
+  margin-block: 0;
+  list-style: none;
+  font-size: .88em;
+}
+
+.destinity-benefits li,
+.destinity-benefits a {
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.destinity-benefits span {
+  display: grid;
+  flex: 0 0 auto;
+  width: 3em;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--destinity-line);
+  border-radius: 50%;
+  background: var(--destinity-white);
+  color: var(--destinity-coral);
+}
+
+.destinity-benefits svg { width: 1.25em; }
+.destinity-kicker { color: var(--destinity-coral); }
+.destinity-section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8em; margin-bottom: var(--destinity-gap); }
+.destinity-section-heading > p { margin: 0; color: var(--destinity-muted); font-size: .85em; }
+
+.destinity-products,
+.destinity-collections,
+.destinity-reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--destinity-gap);
+}
+
+.destinity-product {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--destinity-line);
+  border-radius: clamp(13px, 1.25vw, 24px);
+  background: var(--destinity-white);
+  box-shadow: 0 8px 18px #24170c09;
+}
+
+.destinity-product__image {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  background: #eee3d7;
+}
+
+.destinity-product__image > :is(img, svg) { width: 100%; height: 100%; object-fit: cover; }
+.destinity-product__badge { right: auto; left: 4%; }
+.destinity-product__body { display: flex; flex: 1; flex-direction: column; padding: clamp(12px, 1.25vw, 24px); }
+.destinity-home .destinity-product h3 { font: inherit; font-weight: 700; line-height: 1.3; }
+.destinity-product h3 a { color: inherit; text-decoration: none; }
+.destinity-product h3 a:hover { text-decoration: underline; }
+.destinity-product__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em .6em; margin: .85em 0 auto; padding-bottom: .8em; }
+.destinity-product__price strong { font-size: 1.15em; }
+.destinity-product__price s { color: var(--destinity-muted); font-size: .8em; }
+.destinity-product .destinity-button { width: 100%; padding-inline: .5em; }
+.destinity-product .add-to-cart-icon { width: 1em; height: 1em; }
+.destinity-product form { margin: 0; }
+.destinity-product__error { display: block; margin-top: .5em; color: var(--destinity-coral); font-size: .8em; }
+.destinity-product__error.hidden { display: none; }
+
+.destinity-product select,
+.destinity-newsletter input[type='email'] {
+  width: 100%;
+  min-height: 42px;
+  padding: .65em .9em;
+  border: 1px solid var(--destinity-line);
+  border-radius: 999px;
+  background: var(--destinity-paper);
+  color: var(--destinity-ink);
+  font: inherit;
+  font-size: .86em;
+}
+
+.destinity-product select { margin-bottom: .75em; }
+.destinity-catalog__all { margin-top: var(--destinity-gap); }
+
+.destinity-collections,
+.destinity-reviews__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.destinity-collections { margin-top: var(--destinity-gap); }
+
+.destinity-collection {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(260px, 29vw, 560px);
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.2vw, 24px);
+  background: #e8d4c3;
+}
+
+.destinity-collection > img { position: absolute; inset: 0; z-index: -1; object-position: center 38%; }
+.destinity-collection__copy { margin: 3%; padding: 5%; border-radius: .9em; background: #fffffff5; }
+.destinity-home .destinity-collection h3 { font-size: clamp(21px, 1.75vw, 34px); }
+.destinity-collection p { margin: .45em 0 1em; color: var(--destinity-muted); font-size: .9em; }
+
+.destinity-pack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: clamp(19px, 2vw, 38px);
+  background: var(--destinity-ink);
+  color: #fff;
+}
+
+.destinity-pack__copy { align-self: center; padding: clamp(26px, 4.4vw, 85px); }
+.destinity-pack .destinity-pill { border: 0; background: var(--destinity-coral); }
+.destinity-home .destinity-pack h2 { font-size: clamp(36px, 4vw, 77px); }
+.destinity-home .destinity-pack h2 em { color: #e6b781; }
+.destinity-pack__copy > p:not(.destinity-pill) { margin: .9em 0; color: #e3dcd6; }
+.destinity-pack__benefits { display: flex; flex-wrap: wrap; gap: .8em 1.3em; padding: 0; margin: 1.25em 0 1.6em; font-size: .86em; list-style: none; }
+.destinity-pack__benefits li::before { content: '✓'; margin-right: .45em; color: #e6b781; }
+.destinity-pack__badge { right: 3%; bottom: 4%; left: auto; font-size: clamp(18px, 1.7vw, 33px); }
+
+.destinity-review { margin: 0; padding: 6%; border: 1px solid var(--destinity-line); border-radius: .9em; background: var(--destinity-paper); }
+.destinity-review .destinity-rating { margin: 0 0 .75em; }
+.destinity-review blockquote { margin: 0 0 1.2em; }
+.destinity-review figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .8em; padding-top: 1em; border-top: 1px solid var(--destinity-line); font-size: .84em; }
+.destinity-review__initial { display: grid; width: 2.75em; aspect-ratio: 1; place-items: center; border-radius: 50%; background: #eedecb; }
+.destinity-review small { margin-left: auto; }
+
+.destinity-faq { text-align: center; }
+.destinity-faq__items { width: min(100%, 1080px); margin: var(--destinity-gap) auto 0; text-align: start; }
+.destinity-faq details { margin-top: .75em; border: 1px solid var(--destinity-line); border-radius: .95em; background: var(--destinity-white); }
+.destinity-faq summary { display: flex; min-height: 52px; justify-content: space-between; align-items: center; gap: 1em; padding: 1.1em 1.25em; font-family: var(--destinity-heading); font-weight: 600; cursor: pointer; list-style: none; }
+.destinity-faq summary::-webkit-details-marker { display: none; }
+.destinity-faq summary svg { width: .7em; height: .7em; flex: none; }
+.destinity-faq details[open] summary svg { rotate: 180deg; }
+.destinity-faq__answer { padding: 0 1.25em 1.1em; }
+.destinity-faq__answer p { margin: 0; color: var(--destinity-muted); }
+.destinity-faq__answer a { color: var(--destinity-coral); text-decoration: underline; }
+
+.destinity-footer { background: var(--destinity-ink); color: #f8f5f2; }
+.destinity-footer .destinity-kicker { color: #e6b781; }
+.destinity-footer h2 em { color: #ff765e; }
+.destinity-footer a { color: inherit; text-decoration: none; }
+.destinity-newsletter { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--destinity-gap); padding-block: clamp(46px, 5vw, 95px); }
+.destinity-newsletter__fields { display: flex; align-items: stretch; gap: .75em; }
+.destinity-newsletter input[type='email'] { flex: 1; min-width: 0; padding-inline: 1.35em; border-color: #5b5753; background: #2e2e2e; color: #fff; }
+.destinity-newsletter input::placeholder { color: #d5ccc5; }
+.destinity-newsletter form p { margin: .65em 0 0; color: #d5ccc5; font-size: .78em; }
+
+.destinity-footer__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--destinity-gap); padding-block: clamp(30px, 4vw, 76px); border-block: 1px solid #ffffff24; }
+.destinity-home .destinity-footer h3 { margin-bottom: .8em; font: inherit; font-size: .96em; font-weight: 700; }
+.destinity-footer__grid p, .destinity-footer__grid ul { margin-block: .85em 0; padding: 0; color: #d5ccc5; font-size: .86em; list-style: none; }
+.destinity-footer__grid li + li { margin-top: .6em; }
+.destinity-footer__grid .destinity-payments { display: flex; flex-wrap: wrap; gap: 5px; }
+.destinity-footer__grid .destinity-payments li { margin: 0; }
+.destinity-footer__copyright { margin: 0; padding: 1.6em 0; color: #d5ccc5; font-size: .75em; text-align: center; }
+
+@media (min-width: 750px) and (max-width: 1050px) {
+  .destinity-home #header-component :is(.header__columns, .header__column--right) { gap: 8px; }
+  .destinity-home-nav { gap: 10px; }
+  .destinity-hero h1 em { white-space: normal; }
+}
+
+@media (max-width: 749px) {
+  .destinity-home { --destinity-gutter: 18px; }
+  .destinity-home-nav { display: none; }
+  .destinity-home .destinity-hero h1 { font-size: clamp(40px, 8.7vw, 62px); }
+  .destinity-hero h1 em { white-space: normal; }
+  .destinity-hero__grid,
+  .destinity-pack,
+  .destinity-newsletter { grid-template-columns: 1fr; }
+
+  .destinity-hero__grid { padding-block: 42px 32px; }
+  .destinity-hero__image > img { aspect-ratio: 1 / 1; }
+  .destinity-hero__price { left: 3%; }
+  .destinity-models__inner { align-items: start; flex-direction: column; gap: .75em; }
+  .destinity-benefits, .destinity-products, .destinity-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .destinity-collections, .destinity-reviews__grid { grid-template-columns: 1fr; }
+  .destinity-collection { min-height: 345px; }
+  .destinity-pack__image > img { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 370px) {
+  .destinity-newsletter__fields { flex-direction: column; }
+  .destinity-product .add-to-cart-icon { display: none; }
+}

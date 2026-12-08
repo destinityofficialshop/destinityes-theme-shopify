@@ -1,3 +1,15 @@
+{% if template.name == 'index' %}
+  {% assign home_announcement = section.blocks.first %}
+  {% if home_announcement.settings.text != blank %}
+    <aside class="destinity-announcement" {{ home_announcement.shopify_attributes }}>
+      {% if home_announcement.settings.link != blank %}
+        <a href="{{ home_announcement.settings.link }}">{{ home_announcement.settings.text }}</a>
+      {% else %}
+        {{ home_announcement.settings.text }}
+      {% endif %}
+    </aside>
+  {% endif %}
+{% else %}
 
 
 {% if section.blocks.size > 1 %}
@@ -39,6 +51,8 @@
     </div>
   </announcement-bar-component>
 </aside>
+
+{% endif %}
 
 {% stylesheet %}
   .announcement-bar {
